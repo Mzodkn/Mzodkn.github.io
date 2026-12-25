@@ -1,201 +1,414 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Muaaz Yasir (Mzodkn) - Cyber Security Enthusiast Portfolio">
-    <title>Mzodkn | Cyber Security</title>
-    
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muaaz Yasir (Mzodkn) — Cybersecurity Portfolio</title>
+<meta name="description" content="Muaaz Yasir (Mzodkn) — IT student focused on cybersecurity and penetration testing.">
+<meta name="theme-color" content="#05090b">
+<meta property="og:title" content="Muaaz Yasir (Mzodkn) — Cybersecurity Portfolio">
+<meta property="og:description" content="Labs, skills and certificates.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-    
 </head>
-<body>              
-  
-  <nav class="navbar navbar-expand-lg navbar-dark py-3">
-    <div class="container">
-        <a class="navbar-brand" href="#">MZODKN<span class="text-white">_</span></a>
-        <button class="navbar-toggler" type="button" 
-        data-bs-toggle="collapse" data-bs-target="#navbarNav"
-        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">    
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link active" href="index.html">HOME</a></li>
-                <li class="nav-item"><a class="nav-link" href="#about">ABOUT</a></li>
-                <li class="nav-item"><a class="nav-link" href="#projects">PROJECTS</a></li>
-                <li class="nav-item"><a class="nav-link" href="cert.html">CERTIFICATES</a></li>
-            </ul>
-        </div>
+
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="bg" aria-hidden="true">
+  <canvas id="rain"></canvas>
+  <div class="grid"></div>
+  <canvas id="pulses"></canvas>
+</div>
+<div class="scanlines" aria-hidden="true"></div>
+
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-inner">
+    <p class="boot-line">booting <b>mzodkn-os</b> <span>1.0</span></p>
+    <p class="boot-line">[ <span>ok</span> ] mount /dev/portfolio</p>
+    <p class="boot-line">[ <span>ok</span> ] load profile <b>cybersecurity</b></p>
+    <p class="boot-line">[ <span>ok</span> ] start shell</p>
+    <div class="boot-bar"><i></i></div>
+  </div>
+</div>
+
+<div class="page">
+
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#top" aria-label="Mzodkn — home">
+        <span class="brand-mark">~/</span><span class="brand-name">mzodkn</span><span class="caret" aria-hidden="true"></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="#about">about</a>
+        <a href="#skills">skills</a>
+        <a href="#labs">labs</a>
+        <a href="#certs">certs</a>
+        <a href="#contact">contact</a>
+      </nav>
+
+      <span class="clock" id="clock" aria-hidden="true">--:--:-- UTC</span>
+      <span class="status"><span class="dot"></span>open to collab</span>
     </div>
-  </nav>
-  
-  <div id="about" class="container mt-5">
-    <div class="row align-items-center text-center text-md-start">
-        <div class="col-md-4 mb-4 mb-md-0">
-            <div class="profile-wrapper">
-                <img src="img/pro.jpeg" class="img-fluid profile-img d-block mx-auto" alt="Mzodkn Profile">
-            </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="prompt-mark">$</span> whoami</p>
+          <div class="who">
+            <img class="avatar" src="images/profile.jpg" alt="Mzodkn profile picture">
+            <h1 class="title" aria-label="Muaaz Yasir, also known as Mzodkn">
+              <span class="glitch" id="alias" aria-hidden="true" data-text="Muaaz Yasir">Muaaz Yasir</span>
+            </h1>
+          </div>
+          <p class="role"><span class="typed" id="typed"></span><span class="caret" aria-hidden="true"></span></p>
+          <p class="lede">
+            IT student focused on <strong>cybersecurity and penetration testing</strong>.
+            A self-driven learner who likes to understand how systems break and how to secure them.
+          </p>
+          <ul class="badges">
+            <li>Top 3% on TryHackMe</li><li>#42 in Sudan</li><li>Google Cybersecurity Certificate</li><li>Linux and Active Directory</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#labs">View labs</a>
+            <a class="btn btn-ghost" href="#contact">Get in touch</a>
+          </div>
+          <ul class="socials">
+            <li><a href="https://github.com/Mzodkn" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.8 10.8.6.1.8-.2.8-.6v-2c-3.2.7-3.8-1.5-3.8-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.5-1.5 7.8-5.8 7.8-10.8C23.4 5.6 18.3.5 12 .5z"/></svg>
+            </a></li>
+            <li><a href="https://www.linkedin.com/in/moaz-yasir-69a819283" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.4 8.65 22 10.9 22 14.1V21h-4v-6.1c0-1.45-.03-3.32-2.02-3.32-2.02 0-2.33 1.58-2.33 3.21V21H9z"/></svg>
+            </a></li>
+            <li><a href="https://tryhackme.com/api/v2/badges/public-profile?userPublicId=2328855" target="_blank" rel="noopener" aria-label="TryHackMe" title="TryHackMe">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 3 6v6c0 5 3.8 8.9 9 10 5.2-1.1 9-5 9-10V6l-9-4z"/><path d="m9 12 2 2 4-4"/></svg>
+            </a></li>
+          </ul>
         </div>
-        <div class="col-md-8">
-            <h1 class="tech-font text-accent">Welcome to my site v0.3</h1>
-<div class="glass-card p-4 mt-3 text-start">
-                
-                <div class="tech-font mt-2">
-                    
-                    <div class="text-accent d-flex align-items-center">
-                        <strong class="me-2">moz@mzodkn:~#</strong>
-                        <span class="cmd-1 text-white">cat AboutMe.txt</span>
-                    </div>
-                    
-                    <div class="output-1 text-muted mt-2 ms-3" style="line-height: 1.8;">
-                        <p class="mb-2">> Hi, I am Muaaz Yasir ("Mzodkn"). Addicted to technology, self learner.</p>
-                        <p class="mb-3">> Despite the challenging situations my country has faced, over the past two years, I have grown my skills. I have gained extensive knowledge through both certified courses and hands-on, real-world scenarios. In 2026, my primary goal is to achieve the <strong><u>knowledge of</u></strong> <strong class="text-white tech-font">HackTheBox Certified Penetration Tester (CPTS) | Offensive Security Certified Professional (OSCP)</strong> designation. I am fully aware of its rigor, but I am confident in my ability to master it.</p>
-                    </div>
 
-             
-                    <div class="output-1 text-accent d-flex align-items-center mt-3">
-                        <strong class="me-2">moz@mzodkn:~#</strong>
-                        <span class="cmd-2-loop text-white">cat passion.txt</span>
-                    </div>
-                    
-                    <div class="output-2-loop text-muted mt-2 ms-3" style="line-height: 1.8;">
-                        > CyberSecurity & Networks<br>
-                        > Programming & Automation<br>
-                        > Bug Hunting & Pentesting<br>
-                        > Arch user BTW 
-                        <div class="mt-2 text-accent">
-                            <strong>moz@mzodkn:~#</strong><span class="final-cursor"></span>
-                        </div>
-                    </div>
-                </div>
-                
+        <div class="hero-term reveal" style="--d:120ms">
+          <div class="term" id="term">
+            <div class="term-bar">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="term-title">moz@mzodkn: ~</span>
+              <button class="term-clear" type="button" id="termClear">clear</button>
             </div>
-
-            <div class="mt-4 d-flex flex-wrap gap-2 justify-content-center justify-content-md-start align-items-center">
-                <span class="custom-badge">🏆 Top 3% TryHackMe</span>
-                <span class="custom-badge">🛡️ eJPT Knowledge</span>
-                <span class="custom-badge">🌐 CCNA</span>
-                <span class="custom-badge">🖥️ sys Administration </span>
-
-            </div>
+            <div class="term-body" id="termBody" aria-label="Interactive terminal. Type help for commands."></div>
+            <form class="term-input" id="termForm" autocomplete="off">
+              <label class="prompt" for="cmd">moz@mzodkn:~#</label>
+              <input id="cmd" name="cmd" type="text" spellcheck="false"
+                     placeholder="type 'help'" aria-label="Terminal command">
+            </form>
+          </div>
         </div>
+
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-num">01</span>
+          <h2>About</h2>
+          <span class="sec-rule"></span>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-copy reveal" style="--d:80ms">
+            <p>I’m <strong>Muaaz Yasir (“Mzodkn”)</strong>, a self-driven learner who likes to understand how systems break and how to secure them.</p>
+            <p>Over the past two years, despite difficult conditions in my country, I’ve built my skills through <strong>courses and hands-on labs</strong>.</p>
+            <p>My 2026–2027 goal is to build the knowledge behind <strong>HTB CPTS</strong> and <strong>OSCP</strong>.</p>
+          </div>
+          <aside class="idcard reveal" style="--d:160ms">
+            <p class="idcard-title"><span>▸</span> whoami --verbose</p>
+            <dl>
+              <dt>name</dt><dd>Muaaz Yasir</dd>
+              <dt>alias</dt><dd>Mzodkn</dd>
+              <dt>role</dt><dd>IT student</dd>
+              <dt>location</dt><dd>Sudan</dd>
+              <dt>focus</dt><dd>Cybersecurity · Pentesting · Networks</dd>
+              <dt>passion</dt><dd>Programming · Automation · Bug hunting</dd>
+              <dt>os</dt><dd><span class="live">Arch user BTW</span></dd>
+            </dl>
+          </aside>
+        </div>
+
+        <div class="stats">
+          <div class="stat reveal"><b>Top 3%</b><span>on TryHackMe</span></div>
+          <div class="stat reveal" style="--d:90ms"><b>#42</b><span>in Sudan</span></div>
+          <div class="stat reveal" style="--d:180ms"><b data-count="11">0</b><span>certificates</span></div>
+          <div class="stat reveal" style="--d:270ms"><b data-count="2" data-suffix="+">0</b><span>years learning</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group"><span>Linux</span><span>Arch</span><span>Windows</span><span>Active Directory</span><span>Metasploit</span><span>DVWA</span><span>OWASP Top 10</span><span>Python</span><span>JavaScript</span><span>Bootstrap</span><span>MySQL</span><span>OSPF</span><span>SIEM</span><span>NIST</span><span>TryHackMe</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="skills">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-num">02</span>
+          <h2>Skills</h2>
+          <span class="sec-rule"></span>
+        </header>
+        <p class="sec-sub reveal">// what I study and practise</p>
+
+        <div class="skills-grid">
+<article class="skill-card reveal" style="--d:0ms">
+            <img class="skill-img" src="images/skill-security.jpg" alt="" loading="lazy">
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+                </svg>
+              </span>
+              <div><h3>Cyber Security</h3><p>find it, then fix it</p></div>
+            </div>
+            <ul class="chips"><li>Top 3% on TryHackMe</li><li>eJPT-level study</li><li>Web vulnerabilities</li><li>Bug hunting</li></ul>
+          </article>
+<article class="skill-card reveal" style="--d:90ms">
+            <img class="skill-img" src="images/skill-networks.jpg" alt="" loading="lazy">
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 3l7 3v6c0 4.2-2.8 7.7-7 9-4.2-1.3-7-4.8-7-9V6l7-3z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </span>
+              <div><h3>Networks</h3><p>how it all connects</p></div>
+            </div>
+            <ul class="chips"><li>CCNA self-study</li><li>Networking fundamentals</li><li>OSPF routing</li></ul>
+          </article>
+<article class="skill-card reveal" style="--d:180ms">
+            <img class="skill-img" src="images/skill-programming.jpg" alt="" loading="lazy">
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="4" width="18" height="6" rx="2"/>
+                  <rect x="3" y="14" width="18" height="6" rx="2"/>
+                  <path d="M7 7h.01M7 17h.01"/>
+                </svg>
+              </span>
+              <div><h3>Operating Systems</h3><p>where I live daily</p></div>
+            </div>
+            <ul class="chips"><li>Linux (daily driver, Arch BTW)</li><li>Windows administration</li><li>Active Directory</li></ul>
+          </article>
+<article class="skill-card reveal" style="--d:270ms">
+            <img class="skill-img" src="images/skill-os.jpg" alt="" loading="lazy">
+            <div class="skill-head">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>
+                </svg>
+              </span>
+              <div><h3>Programming</h3><p>build and automate</p></div>
+            </div>
+            <ul class="chips"><li>Python</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li><li>MySQL</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="labs">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-num">03</span>
+          <h2>Labs &amp; Projects</h2>
+          <span class="sec-rule"></span>
+        </header>
+        <p class="sec-sub reveal">// everything below was built in an isolated, legal lab</p>
+
+        <div class="filters reveal" role="group" aria-label="Filter labs by category">
+<button class="filter is-active" data-filter="all" aria-pressed="true">all</button><button class="filter" data-filter="web" aria-pressed="false">web</button><button class="filter" data-filter="offensive" aria-pressed="false">offensive</button><button class="filter" data-filter="windows" aria-pressed="false">windows</button><button class="filter" data-filter="network" aria-pressed="false">network</button>
+</div>
+<div class="labs-grid" id="labsGrid">
+<article class="lab reveal" data-cat="offensive" style="--d:160ms">
+  <div class="lab-top"><span class="lab-cat">offensive</span></div>
+  <h3>FourStrange</h3><p>An automation tool for abusing format string vulnerabilities and bypassing ASLR to overwrite any variable in a program's memory.</p>
+  <ul class="tags"><li>format string</li><li>aslr bypass</li><li>python</li></ul>
+  <a class="lab-link" href="https://github.com/Mzodkn/FourStrange" target="_blank" rel="noopener">View on GitHub ↗</a>
+</article>
+
+<article class="lab reveal" data-cat="web" style="--d:0ms">
+  <div class="lab-top"><span class="lab-cat">web</span></div>
+  <h3>Web security lab</h3><p>Finding and exploiting vulnerabilities in deliberately vulnerable apps such as DVWA.</p>
+  <ul class="tags"><li>owasp top 10</li><li>dvwa</li></ul>
+</article>
+<article class="lab reveal" data-cat="offensive" style="--d:80ms">
+  <div class="lab-top"><span class="lab-cat">offensive</span></div>
+  <h3>Penetration testing lab</h3><p>Practising with Metasploit in an isolated home environment.</p>
+  <ul class="tags"><li>metasploit</li><li>linux</li></ul>
+</article>
+<article class="lab reveal" data-cat="windows" style="--d:0ms">
+  <div class="lab-top"><span class="lab-cat">windows</span></div>
+  <h3>Active Directory lab</h3><p>Built an Active Directory environment to learn Windows administration.</p>
+  <ul class="tags"><li>windows</li><li>active directory</li></ul>
+</article>
+<article class="lab reveal" data-cat="network" style="--d:80ms">
+  <div class="lab-top"><span class="lab-cat">network</span></div>
+  <h3>OSPF network lab</h3><p>Configured OSPF routing in Area 1.</p>
+  <ul class="tags"><li>networking</li><li>ospf</li></ul>
+</article>
+</div>
+<p class="note">Detailed writeups are coming soon.</p>
+      </div>
+    </section>
+
+    <section id="certs">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-num">04</span>
+          <h2>Certificates &amp; Courses</h2>
+          <span class="sec-rule"></span>
+        </header>
+        <p class="sec-sub reveal">// completed training, with verification links where available</p>
+<div class="feature reveal">
+  <button type="button" class="cert-open" aria-label="Enlarge Google Cybersecurity Professional Certificate"><img src="images/cert-google-pro.jpg" alt="Google Cybersecurity Professional Certificate"></button>
+  <div>
+    <h3>Google Cybersecurity Professional Certificate</h3><p>9 courses, completed April 12, 2026</p>
+    <ol><li>Foundations of Cybersecurity</li><li>Play It Safe: Manage Security Risks</li><li>Connect and Protect: Networks and Network Security</li><li>Tools of the Trade: Linux and SQL</li><li>Assets, Threats, and Vulnerabilities</li><li>Sound the Alarm: Detection and Response</li><li>Automate Cybersecurity Tasks with Python</li><li>Put It to Work: Prepare for Cybersecurity Jobs</li><li>Accelerate Your Job Search with AI</li></ol>
+    <a class="btn btn-primary" target="_blank" rel="noopener" href="https://coursera.org/verify/professional-cert/3WQZC0NRZ6XK">Verify certificate</a>
+  </div>
+</div>
+<div class="filters reveal" role="group" aria-label="Filter certificates">
+<button class="filter cf is-active" data-group="all" aria-pressed="true">all</button><button class="filter cf" data-group="security" aria-pressed="false">security</button><button class="filter cf" data-group="networking" aria-pressed="false">networking</button><button class="filter cf" data-group="ai" aria-pressed="false">AI</button><button class="filter cf" data-group="it" aria-pressed="false">IT</button>
+</div>
+<div class="certs-grid">
+<article class="cert reveal thm-group" data-groups="security">
+  <button type="button" class="thm-toggle" aria-expanded="false">
+    <img src="images/cert-presecurity.jpg" alt="TryHackMe certificates" loading="lazy">
+    <span class="thm-toggle-text"><h3>TryHackMe certificates</h3><p class="desc">2 certificates &mdash; click to expand</p></span>
+  </button>
+  <div class="thm-panel" hidden>
+    <div class="thm-item">
+      <button type="button" class="cert-open" aria-label="Enlarge Pre Security Learning Path certificate"><img src="images/cert-presecurity.jpg" alt="Pre Security Learning Path certificate" loading="lazy"></button>
+      <h4>Pre Security Learning Path</h4><p class="desc">Completed February 22, 2026. 19 hours 10 minutes. ID: THM-ORHR7VHCHO</p>
+    </div>
+    <div class="thm-item">
+      <button type="button" class="cert-open" aria-label="Enlarge Hacker Holidays certificate"><img src="images/cert-hacker-holidays.jpg" alt="Hacker Holidays certificate" loading="lazy"></button>
+      <h4>Hacker Holidays</h4><p class="desc">Certificate of participation, August 14, 2026. ID: THM-GQS73U5XEH</p>
     </div>
   </div>
+</article>
 
-  <div class="container mt-5 pt-4">
-    <h2 class="text-center mb-4 pt-3 border-bottom border-secondary pb-3 tech-font text-accent">MY SKILLS</h2>
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 justify-content-center mb-5 g-4">
-        
-        <div class="col">
-            <div class="card glass-card h-100 border-0">
-                <div class="card-header text-center fw-bold tech-font">Cyber Security</div>
-                <img src="img/cs.jpeg" class="card-img-top" alt="Cyber Security">
-                <div class="card-body">
-                    <ul class="small ps-3 text-muted mb-0">
-                        <li>Top 3% on TryHackMe</li>
-                        <li>eJPT Knowledge</li>
-                        <li>Web Vulnerabilities (Bug Hunting)</li>
-                    </ul>
-                </div>
+<article class="cert reveal" data-groups="it" style="--d:160ms">
+  <button type="button" class="cert-open" aria-label="Enlarge Red Hat course certificate"><img src="images/cert-redhat.jpg" alt="Red Hat course certificate" loading="lazy"></button>
+  <h3>Fundamentals of Red Hat Enterprise Linux</h3><p class="desc">Red Hat course, May 1, 2026</p>
+  <div class="meta"><span>IT · Linux</span><a href="https://coursera.org/verify/4JB2MDPGYD66" target="_blank" rel="noopener">Verify ↗</a></div>
+</article>
+<article class="cert reveal" data-groups="security it" style="--d:0ms">
+  <button type="button" class="cert-open" aria-label="Enlarge Microsoft course certificate"><img src="images/cert-microsoft.jpg" alt="Microsoft course certificate" loading="lazy"></button>
+  <h3>Introduction to Computers, Operating Systems and Security</h3><p class="desc">Microsoft course, June 27, 2026</p>
+  <div class="meta"><span>IT · Cyber Security</span><a href="https://coursera.org/verify/W2J7594MXL51" target="_blank" rel="noopener">Verify ↗</a></div>
+</article>
+<article class="cert reveal" data-groups="networking it" style="--d:0ms">
+  <button type="button" class="cert-open" aria-label="Enlarge Introduction to Networking and Cloud Computing certificate"><img src="images/cert-networking-cloud.jpg" alt="Introduction to Networking and Cloud Computing certificate" loading="lazy"></button>
+  <h3>Introduction to Networking and Cloud Computing</h3><p class="desc">Microsoft course, July 2, 2026</p>
+  <div class="meta"><span>Networking · IT</span><a href="https://coursera.org/verify/802HCTUDVKOV" target="_blank" rel="noopener">Verify ↗</a></div>
+</article>
+
+<article class="cert reveal" data-groups="ai" style="--d:80ms">
+  <button type="button" class="cert-open" aria-label="Enlarge AI Starter Kit certificate"><img src="images/cert-ai-starter.jpg" alt="AI Starter Kit certificate" loading="lazy"></button>
+  <h3>AI Starter Kit</h3><p class="desc">Core AI concepts and using AI tools for productivity and automation.</p>
+  <div class="meta"><span>AI · ALX</span></div>
+</article>
+<article class="cert reveal" data-groups="security" style="--d:160ms">
+  <button type="button" class="cert-open" aria-label="Enlarge Advent Of Cyber certificate"><img src="images/cert-advent.jpg" alt="Advent Of Cyber certificate" loading="lazy"></button>
+  <h3>Advent Of Cyber</h3><p class="desc">Security fundamentals, forensics, SIEM and detection tools.</p>
+  <div class="meta"><span>Cyber Security · TryHackMe</span></div>
+</article>
+<article class="cert reveal" data-groups="security" style="--d:0ms">
+  <button type="button" class="cert-open" aria-label="Enlarge Phishing Prevention certificate"><img src="images/cert-phishing.jpg" alt="Phishing Prevention certificate" loading="lazy"></button>
+  <h3>Phishing Prevention</h3><p class="desc">Types of phishing and how to detect and prevent them</p>
+  <div class="meta"><span>Cyber Security · Hack & Fix</span></div>
+</article>
+<article class="cert reveal" data-groups="security" style="--d:80ms">
+  <button type="button" class="cert-open" aria-label="Enlarge Play it safe (Managing security risks) certificate"><img src="images/cert-play-it-safe.jpg" alt="Play it safe (Managing security risks) certificate" loading="lazy"></button>
+  <h3>Play it safe <small>(managing security risks)</small></h3><p class="desc">Identifying threats, applying security frameworks (like NIST), using SIEM tools</p>
+  <div class="meta"><span>Cyber Security · Google</span><a href="https://coursera.org/share/7656e204ebb8987e67c39f4f745a5bcf" target="_blank" rel="noopener">Verify ↗</a></div>
+</article>
+<article class="cert reveal" data-groups="networking" style="--d:160ms">
+  <button type="button" class="cert-open" aria-label="Enlarge Computer network (The bits and bytes) certificate"><img src="images/cert-networks.jpg" alt="Computer network (The bits and bytes) certificate" loading="lazy"></button>
+  <h3>Computer networks <small>(The Bits and Bytes)</small></h3><p class="desc">Core networking, OSI/TCP Model and network routing and protocols</p>
+  <div class="meta"><span>Networking · Google</span><a href="https://coursera.org/share/667a58190acd725f3e3cf5268a8bff92" target="_blank" rel="noopener">Verify ↗</a></div>
+</article>
+<article class="cert reveal" data-groups="security networking" style="--d:0ms">
+  <button type="button" class="cert-open" aria-label="Enlarge Connect and Protect certificate"><img src="images/cert-connect.jpg" alt="Connect and Protect certificate" loading="lazy"></button>
+  <h3>Connect and Protect</h3><p class="desc">Critical security skills (firewalls, VPNs, hardening, intrusion detection)</p>
+  <div class="meta"><span>Networking · Cyber Security · Google</span><a href="https://coursera.org/share/634878da5319cbeaad222a0db52111c0" target="_blank" rel="noopener">Verify ↗</a></div>
+</article>
+<article class="cert reveal" data-groups="security" style="--d:80ms">
+  <button type="button" class="cert-open" aria-label="Enlarge Foundations of Cybersecurity certificate"><img src="images/cert-foundations.jpg" alt="Foundations of Cybersecurity certificate" loading="lazy"></button>
+  <h3>Foundations of Cybersecurity</h3><p class="desc">CIA triad, threat landscape, cryptography and risk management.</p>
+  <div class="meta"><span>Cyber Security · Google</span><a href="https://coursera.org/share/40a7899a02d8ae9cf4f70e66ca043786" target="_blank" rel="noopener">Verify ↗</a></div>
+</article>
+<article class="cert reveal" data-groups="it" style="--d:160ms">
+  <button type="button" class="cert-open" aria-label="Enlarge Technical support fundamentals certificate"><img src="images/cert-support.jpg" alt="Technical support fundamentals certificate" loading="lazy"></button>
+  <h3>Technical support fundamentals</h3><p class="desc">computer hardware, the Internet, computer software, troubleshooting, and customer service</p>
+  <div class="meta"><span>IT · Google</span><a href="https://coursera.org/share/fe06b72a994e67497ed31bf2316da936" target="_blank" rel="noopener">Verify ↗</a></div>
+</article>
+<article class="cert reveal" data-groups="ai" style="--d:0ms">
+  <button type="button" class="cert-open" aria-label="Enlarge Introduction to AI certificate"><img src="images/cert-intro-ai.jpg" alt="Introduction to AI certificate" loading="lazy"></button>
+  <h3>Introduction to AI</h3><p class="desc">Practical applications, AI in Search, which gives instant answers to complex queries</p>
+  <div class="meta"><span>AI · Google</span><a href="https://coursera.org/share/2f77ed028b8a54b8c878f6ed8534679b" target="_blank" rel="noopener">Verify ↗</a></div>
+</article>
+</div>
+<h3 class="sub-head reveal">In progress</h3>
+<div class="certs-grid">
+<article class="cert wip-card reveal"><span class="pill">preparing</span><h3>The SecOps Group practical exam</h3><p class="desc">Hands-on security exam.</p></article><article class="cert wip-card reveal"><span class="pill">studying</span><h3>HTB CPTS</h3><p class="desc">Building the knowledge behind the penetration testing path.</p></article><article class="cert wip-card reveal"><span class="pill">planned</span><h3>OSCP</h3><p class="desc">Longer-term goal, currently self-study.</p></article>
+</div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-grid">
+          <div class="contact-copy reveal">
+            <h2>Let's <span>talk security.</span></h2>
+            <p>Feel free to reach out for collaborations or just a friendly chat.</p>
+            <div class="copy-row">
+              <a class="btn btn-primary" href="https://github.com/Mzodkn" target="_blank" rel="noopener">GitHub</a>
+              <a class="btn btn-ghost" href="https://www.linkedin.com/in/moaz-yasir-69a819283" target="_blank" rel="noopener">LinkedIn</a>
             </div>
+          </div>
+          <aside class="contact-panel reveal" style="--d:120ms" aria-label="Profiles">
+            <div class="row"><span>handle</span><b class="g">Mzodkn</b></div>
+            <div class="row"><span>timezone</span><b>Sudan / UTC+2</b></div>
+            <div class="row"><span>tryhackme</span><b><a target="_blank" rel="noopener" href="https://tryhackme.com/api/v2/badges/public-profile?userPublicId=2328855">badge ↗</a></b></div>
+            <div class="row"><span>certified_thinker</span><b><a target="_blank" rel="noopener" href="https://meatproxy.me/c/q8hqr">badge ↗</a></b></div>
+          </aside>
         </div>
+      </div>
+    </section>
 
-        <div class="col">
-            <div class="card glass-card h-100 border-0">
-                <div class="card-header text-center fw-bold tech-font">Networks</div>
-                <img src="img/nw.jpeg" class="card-img-top" alt="Networks">
-                <div class="card-body">
-                    <p class="small text-muted mb-0">CCNA: Overall knowledge and fundamental networking skills.</p>
-                </div>
-            </div>
-        </div>
-       
-        <div class="col">
-            <div class="card glass-card h-100 border-0">
-                <div class="card-header text-center fw-bold tech-font">Programming</div>
-                <img src="img/pg.jpeg" class="card-img-top" alt="Programming">
-                <div class="card-body">
-                    <ul class="small ps-3 text-muted mb-0">
-                        <li>Python</li>
-                        <li>Web: HTML/CSS/JS/BS</li>
-                        <li>DB: MySQL</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+  </main>
 
-        <div class="col">
-            <div class="card glass-card h-100 border-0">
-                <div class="card-header text-center fw-bold tech-font">Operating Systems</div>
-                <img src="img/op.jpeg" class="card-img-top" alt="Operating Systems">
-                <div class="card-body">
-                    <ul class="small ps-3 text-muted mb-0">
-                        <li>Linux (Daily Driver) Using Arch BTW</li>
-                        <li>Windows Administration</li>
-
-                    </ul>
-                </div>
-            </div>
-        </div>
-
+  <footer>
+    <div class="wrap foot-in">
+      <span>© <span id="year">2026</span> Muaaz Yasir <span class="g">moz@mzodkn:~#</span></span>
+      <span><a href="#top">back to top ↑</a></span>
     </div>
-  </div>
-
-  <div id="projects" class="container mt-4 pt-2">
-    <h2 class="text-center mb-4 pt-3 border-bottom border-secondary pb-3 tech-font text-accent">PROJECTS & WRITEUPS</h2>
-    <div class="row justify-content-center">
-        <div class="col-md-10 text-center">
-            <div class="glass-card p-5 border-dashed">
-                <h4 class="tech-font text-white mb-3">Coming Soon _</h4>
-                <p class="text-muted mb-0">CTF Writeups, automated scripts, and personal cybersecurity projects will be displayed here.</p>
-            </div>
-        </div>
-    </div>
-  </div>
-
-  <div class="container mt-5 pt-4">
-    <h2 class="text-center mb-4 pt-3 border-bottom border-secondary pb-3 tech-font text-accent">MY SOCIALS & PLATFORMS</h2>
-    <div class="row justify-content-center">
-        <div class="col-12 d-flex flex-wrap justify-content-center align-items-center gap-4">
-            <!-- TryHackMe -->
-            <div class="glass-card p-3 d-flex align-items-center justify-content-center" style="min-width: 320px; overflow-x: auto;">
-                <iframe src="https://tryhackme.com/api/v2/badges/public-profile?userPublicId=2328855" 
-                style="border:none; width: 400px; height: 100px; max-width: 100%;" 
-                class="mx-auto d-block"></iframe>
-            </div>
-            
-            <!-- Certified Thinker -->
-            <div class="glass-card p-3 d-flex align-items-center justify-content-center" style="min-width: 320px; height: 132px;">
-                <a href="https://meatproxy.me/c/q8hqr" target="_blank" rel="noopener">
-                    <img src="https://meatproxy.me/badge/c/q8hqr.svg" alt="Certified Thinker" height="40" />
-                </a>
-            </div>
-        </div>
-    </div>
-  </div>
-
-  <section id="contact" class="container mt-5 pt-4">
-    <h2 class="text-center mb-4 pt-3 border-bottom border-secondary pb-3 tech-font text-accent">CONTACT</h2>
-    <div class="glass-card p-5 text-center col-md-8 mx-auto border-dashed">
-        <p class="text-muted mb-4">Feel free to reach out for collaborations or just a friendly chat.</p>
-        <a href="https://github.com/Mzodkn" class="btn m-2" style="background: transparent; border: 1px solid var(--accent); color: var(--accent); transition: 0.3s;" target="_blank" rel="noopener" onmouseover="this.style.background='var(--accent-glow)'" onmouseout="this.style.background='transparent'">GitHub</a>
-        <a href="https://www.linkedin.com/in/moaz-yasir-69a819283" class="btn m-2" style="background: transparent; border: 1px solid var(--accent); color: var(--accent); transition: 0.3s;" target="_blank" rel="noopener" onmouseover="this.style.background='var(--accent-glow)'" onmouseout="this.style.background='transparent'">LinkedIn</a>
-    </div>
-  </section>
-
-  <footer class="text-center py-4 mt-5 text-muted small tech-font border-top border-secondary" style="border-opacity: 0.2;">
-    &copy; Moz <span class="text-accent">moz@mzodkn:~#</span>
   </footer>
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</div>
+
+<dialog id="viewer"><img alt=""><form method="dialog"><button class="btn btn-ghost">Close</button></form></dialog>
+
+<script src="script.js" defer></script>
+<script src="pulses.js" defer></script>
 </body>
 </html>
